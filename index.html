@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DocuTools - simple document, PDF and image tools in your browser.">
+  <title>DocuTools — Your document workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Browser-side libraries. No backend is used. -->
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/docx/8.5.0/docx.umd.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="DocuTools home">
+      <span class="brand-mark"><i class="fa">D</i><span class="brand-spark">✦</span></span>
+      <span>docu<span class="brand-accent">tools</span></span>
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a class="nav-link active" href="#home">Home</a>
+      <a class="nav-link" href="#pdf-tools">PDF Tools</a>
+      <a class="nav-link" href="#converters">Converters</a>
+      <a class="nav-link" href="#image-tools">Image Tools</a>
+      <a class="nav-link" href="#editors">Editors</a>
+    </nav>
+    <div class="top-actions">
+      <span class="made-by">Made by <b>Ricky</b></span>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> YOUR ALL-IN-ONE DOCUMENT WORKSPACE</div>
+        <h1>Every file task.<br><span class="gradient-text">One simple place.</span></h1>
+        <p class="hero-sub">Work with PDFs, Word documents, Excel sheets, PowerPoint slides and images — right in your browser.</p>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="#all-tools">Explore all tools <span>↗</span></a>
+          <a class="btn btn-ghost" href="#editors">Open document editors</a>
+        </div>
+        <div class="hero-note"><span class="shield">◇</span> Files are processed locally in your browser for supported tools.</div>
+      </div>
+      <div class="hero-art" aria-label="Document tools illustration">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="float-file file-pdf"><span class="file-icon red">PDF</span><b>Document.pdf</b><small>2.4 MB</small></div>
+        <div class="float-file file-word"><span class="file-icon blue">W</span><b>Report.docx</b><small>Ready to edit</small></div>
+        <div class="float-file file-excel"><span class="file-icon green">X</span><b>Data.xlsx</b><small>Spreadsheet</small></div>
+        <div class="hero-center"><div class="center-logo">D<span>✦</span></div><b>DocuTools</b><small>Make documents easy</small></div>
+        <div class="float-file file-ppt"><span class="file-icon orange">P</span><b>Slides.pptx</b><small>Presentation</small></div>
+      </div>
+    </section>
+
+    <section class="trust-strip wrap">
+      <div><strong>30+</strong><span>document utilities</span></div>
+      <div><strong>4</strong><span>file categories</span></div>
+      <div><strong>Browser-based</strong><span>no account required</span></div>
+      <div><strong>Simple</strong><span>clean workflow</span></div>
+    </section>
+
+    <section class="section wrap" id="all-tools">
+      <div class="section-heading">
+        <div><div class="eyebrow">FIND YOUR TOOL</div><h2>What would you like to do?</h2><p>Choose a tool and get started in seconds.</p></div>
+        <div class="search-box"><span>⌕</span><input id="toolSearch" type="search" placeholder="Search tools..." aria-label="Search tools"></div>
+      </div>
+      <div class="category-pills" id="categoryPills">
+        <button class="pill active" data-filter="all">All tools</button>
+        <button class="pill" data-filter="pdf">PDF tools</button>
+        <button class="pill" data-filter="convert">Converters</button>
+        <button class="pill" data-filter="image">Image tools</button>
+        <button class="pill" data-filter="editor">Editors</button>
+      </div>
+      <div id="toolSections">
+        <section class="tool-section" id="pdf-tools" data-section="pdf">
+          <div class="subheading"><span class="section-icon pdf-bg">▤</span><div><h3>PDF tools</h3><p>Organize, adjust and work with PDF files.</p></div><span class="section-count">11 TOOLS</span></div>
+          <div class="tool-grid">
+            <article class="tool-card" data-category="pdf" data-tool="merge"><span class="tool-icon red">▤</span><div><h4>Merge PDF</h4><p>Combine multiple PDF files into one.</p></div><span class="card-arrow">↗</span></article>
+            <article class="tool-card" data-category="pdf" data-tool="split"><span class="tool-icon red">✂</span><div><h4>Split PDF</h4><p>Save selected pages as a new PDF.</p></div><span class="card-arrow">↗</span></article>
+            <article class="tool-card" data-category="pdf" data-tool="rotate"><span class="tool-icon red">⟳</span><div><h4>Rotate PDF</h4><p>Rotate all pages in your document.</p></div><span class="card-arrow">↗</span></article>
+            <article class="tool-card" data-category="pdf" data-tool="delete"><span class="tool-icon red">⌫</span><div><h4>Delete PDF pages</h4><p>Remove unwanted pages.</p></div><span class="card-arrow">↗</span></article>
+            <article class="tool-card" data-category="pdf" data-tool="extract"><span class="tool-icon red">⇱</span><div><h4>Extract PDF pages</h4><p>Keep only the pages you need.</p></div><span class="card-arrow">↗</span></article>
+            <article class="tool-card" data-category="pdf" data-tool="compress"><span class="tool-icon red">⇣</span><div><h4>Compress PDF</h4><p>Try to reduce PDF file size.</p></div><span class="card-arrow">↗</span></article>
+            <article class="tool-card" data-category="pdf" data-tool="number"><span class="tool-icon red">№</span><div><h4>Add page numbers</h4><p>Place page numbers on PDF pages.</p></div><span class="card-arrow">↗</span></article>
+            <article class="tool-card" data-category="pdf" data-tool="watermark"><span class="tool-icon red">◈</span><div><h4>Add watermark</h4><p>Add a text watermark to pages.</p></div><span class="card-arrow">↗</span></article>
+            <article class="tool-card" data-category="pdf" data-tool="pdfimages"><span class="tool-icon red">▧</span><div><h4>PDF to JPG / PNG</h4><p>Render PDF pages as images.</p></div><span class="card-arrow">↗</span></article>
+            <article class="tool-card" data-category="pdf" data-tool="protect"><span class="tool-icon red">♙</span><div><h4>Protect PDF</h4><p>Password encryption support is planned.</p><span class="status planned">Coming soon</span></div><span class="card-arrow">↗</span></article>
+            <article class="tool-card" data-category="pdf" data-tool="pdfedit"><span class="tool-icon red">✎</span><div><h4>PDF Editor</h4><p>Add text, draw and highlight over pages.</p></div><span class="card-arrow">↗</span></article>
+          </div>
+        </section>
+
+        <section class="tool-section" id="converters" data-section="convert">
+          <div class="subheading"><span class="section-icon convert-bg">⇄</span><div><h3>Document converters</h3><p>Convert between PDF and popular document formats.</p></div><span class="section-count">9 TOOLS</span></div>
+          <div class="tool-grid">
+            <article class="tool-card" data-category="convert" data-tool="textpdf"><span class="tool-icon blue">T→PDF</span><div><h4>Text to PDF</h4><p>Turn typed text into a PDF file.</p></div><span class="card-arrow">↗</span></article>
+            <article class="tool-card" data-category="convert" data-tool="textdocx"><span class="tool-icon blue">T→W</span><div><h4>Text to DOCX</h4><p>Create a Word document from text.</p></div><span class="card-arrow">↗</span></article>
+            <article class="tool-card" data-category="convert" data-tool="wordpdf"><span class="tool-icon blue">W→PDF</span><div><h4>Word to PDF</h4><p>Convert a DOCX document to PDF.</p><span class="status limited">Basic conversion</span></div><span class="card-arrow">↗</span></article>
+            <article class="tool-card" data-category="convert" data-tool="pdfword"><span class="tool-icon blue">PDF→W</span><div><h4>PDF to Word</h4><p>Extract PDF text into a DOCX file.</p><span class="status limited">Text-focused</span></div><span class="card-arrow">↗</span></article>
+            <article class="tool-card" data-category="convert" data-tool="exceltopdf"><span class="tool-icon green">X→PDF</span><div><h4>Excel to PDF</h4><p>Export a spreadsheet as a PDF.</p></div><span class="card-arrow">↗</span></article>
+            <article class="tool-card" data-category="convert" data-tool="pdfexcel"><span class="tool-icon green">PDF→X</span><div><h4>PDF to Excel</h4><p>Extract text rows into an Excel sheet.</p><span class="status limited">Best for simple tables</span></div><span class="card-arrow">↗</span></article>
+            <article class="tool-card" data-category="convert" data-tool="ppttopdf"><span class="tool-icon orange">P→PDF</span><div><h4>PowerPoint to PDF</h4><p>Convert presentations to PDF.</p><span class="status planned">Advanced conversion soon</span></div><span class="card-arrow">↗</span></article>
+            <article class="tool-card" data-category="convert" data-tool="pdftoppt"><span class="tool-icon orange">PDF→P</span><div><h4>PDF to PowerPoint</h4><p>Turn PDF pages into presentation slides.</p><span class="status limited">Pages as slide images</span></div><span class="card-arrow">↗</span></article>
+            <article class="tool-card" data-category="convert" data-tool="doctxt"><span class="tool-icon blue">W→TXT</span><div><h4>DOCX to TXT</h4><p>Extract plain text from Word files.</p></div><span class="card-arrow">↗</span></article>
+          </div>
+        </section>
+
+        <section class="tool-section" id="image-tools" data-section="image">
+          <div class="subheading"><span class="section-icon image-bg">▧</span><div><h3>Image tools</h3><p>Convert, resize and optimize your images.</p></div><span class="section-count">5 TOOLS</span></div>
+          <div class="tool-grid">
+            <article class="tool-card" data-category="image" data-tool="imgpdf"><span class="tool-icon purple">▧</span><div><h4>Images to PDF</h4><p>Combine images into one PDF.</p></div><span class="card-arrow">↗</span></article>
+            <article class="tool-card" data-category="image" data-tool="jpgpng"><span class="tool-icon purple">J→P</span><div><h4>JPG to PNG</h4><p>Convert JPG images to PNG.</p></div><span class="card-arrow">↗</span></article>
+            <article class="tool-card" data-category="image" data-tool="pngjpg"><span class="tool-icon purple">P→J</span><div><h4>PNG to JPG</h4><p>Convert PNG images to JPG.</p></div><span class="card-arrow">↗</span></article>
+            <article class="tool-card" data-category="image" data-tool="imgcompress"><span class="tool-icon purple">⇣</span><div><h4>Image compressor</h4><p>Reduce image file size and quality.</p></div><span class="card-arrow">↗</span></article>
+            <article class="tool-card" data-category="image" data-tool="imgresize"><span class="tool-icon purple">⤢</span><div><h4>Image resizer</h4><p>Change image width and height.</p></div><span class="card-arrow">↗</span></article>
+          </div>
+        </section>
+
+        <section class="tool-section" id="editors" data-section="editor">
+          <div class="subheading"><span class="section-icon editor-bg">✎</span><div><h3>Document editors</h3><p>Simple browser-based workspaces for your files.</p></div><span class="section-count">4 EDITORS</span></div>
+          <div class="tool-grid editor-grid">
+            <article class="tool-card editor-card" data-category="editor" data-tool="pdfedit"><span class="tool-icon red">▤</span><div><h4>PDF Editor</h4><p>Add text overlays, draw and highlight on PDF pages.</p><span class="status limited">Annotation editor</span></div><span class="card-arrow">↗</span></article>
+            <article class="tool-card editor-card" data-category="editor" data-tool="wordedit"><span class="tool-icon blue">W</span><div><h4>Word Editor</h4><p>Write and format text, then export as DOCX.</p></div><span class="card-arrow">↗</span></article>
+            <article class="tool-card editor-card" data-category="editor" data-tool="excel-edit"><span class="tool-icon green">X</span><div><h4>Excel Editor</h4><p>Edit a spreadsheet grid and export XLSX.</p></div><span class="card-arrow">↗</span></article>
+            <article class="tool-card editor-card" data-category="editor" data-tool="pptedit"><span class="tool-icon orange">P</span><div><h4>PowerPoint Editor</h4><p>Create slides with titles, text and images.</p><span class="status limited">Basic slide editor</span></div><span class="card-arrow">↗</span></article>
+          </div>
+        </section>
+      </div>
+      <div class="no-results" id="noResults">No tools found. Try another search.</div>
+    </section>
+
+    <section class="privacy-band wrap">
+      <div class="privacy-icon">✧</div><div><h3>Your files stay in your browser</h3><p>Supported tools process files on your device. This website does not upload your documents to a server.</p></div><span class="privacy-tag">LOCAL PROCESSING</span>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner wrap"><a class="brand" href="#home"><span class="brand-mark">D<span class="brand-spark">✦</span></span><span>docu<span class="brand-accent">tools</span></span></a><p>Make document work simpler.</p><span>Designed & built by <b>Ricky</b> · <span id="year"></span></span></div>
+  </footer>
+
+  <div class="modal-backdrop" id="toolModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header"><div><span class="modal-kicker">DOCUTOOLS WORKSPACE</span><h2 id="modalTitle">Tool name</h2></div><button class="close-modal" id="closeModal" aria-label="Close">×</button></div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer"><span class="secure-note">◇ Files stay on your device for supported tools</span><button class="btn btn-ghost" id="cancelModal">Close</button></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
